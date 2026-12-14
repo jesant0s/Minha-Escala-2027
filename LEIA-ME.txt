@@ -1,0 +1,21 @@
+# Minha Escala 2027 — PWA
+
+Aplicativo web instalável e compartilhável para as turmas A, B, C e D.
+
+## Publicar gratuitamente no GitHub Pages
+1. Crie um repositório público no GitHub chamado `minha-escala-2027`.
+2. Envie todos os arquivos e a pasta `icons` deste pacote para a raiz do repositório.
+3. No repositório, abra **Settings → Pages**.
+4. Em **Build and deployment**, escolha **Deploy from a branch**.
+5. Selecione a branch `main` e a pasta `/ (root)`, depois salve.
+6. Aguarde a publicação. O GitHub mostrará um endereço HTTPS para compartilhar com os colegas.
+
+## Instalar
+- Android: abra o link no Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**.
+- iPhone: abra o link no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+
+## Observações
+- O Service Worker permite carregar o app offline depois da primeira visita bem-sucedida.
+- O app não coleta nem envia dados pessoais.
+- A escala foi transcrita do arquivo fornecido na conversa. Confira os dias das quatro turmas com o PDF antes de divulgar amplamente.
+- Os feriados são apenas os listados no documento. Um feriado não gera folga automática: o status depende da folga da turma selecionada.
