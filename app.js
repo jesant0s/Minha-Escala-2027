@@ -12,6 +12,14 @@ const holidays={'0-1':'Ano Novo','2-9':'Terça de Carnaval','2-10':'Quarta-feira
 let team='D',month=0,selected=1;
 const $=id=>document.getElementById(id),key=(m,d)=>m+'-'+d;
 const isOff=(m,d)=>teams[team].days[m].includes(d);
+const roster={
+ A:['Liliane','Laís','Hanna','Rita','Rodrigo','Philip'],
+ B:['Eila','Fernanda','João','Joyce'],
+ C:['Kalenna','Suane','Arianna','Beatriz','Daiana','Rafael'],
+ D:['Rose','Flávio','Elias','Janara','Jean','Stefane']
+};
+const folguistasDoDia=(m,d)=>Object.keys(teams).filter(t=>teams[t].days[m].includes(d)).flatMap(t=>roster[t]);
+const hearts={A:'💛',B:'💙',C:'🧡',D:'💚'};
 function render(){
  const t=teams[team],root=document.documentElement;
  root.style.setProperty('--team',t.color);root.style.setProperty('--soft',t.soft);
@@ -33,7 +41,9 @@ function render(){
  $('selected-date').textContent=new Date(2027,month,selected).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const h=holidays[key(month,selected)],free=isOff(month,selected);
  $('selected-holiday').textContent=h?'Feriado listado: '+h:'Sem feriado listado';
- $('status').textContent=free?'FOLGA '+team+' 💚':h?'TRABALHO · FERIADO':'TRABALHO';
+ const nomesDeFolga=folguistasDoDia(month,selected);
+ $('folguistas').textContent='Folguistas: '+(nomesDeFolga.length?nomesDeFolga.join(', '):'Nenhuma turma de folga');
+ $('status').textContent=free?'FOLGA '+team+' '+hearts[team]:h?'TRABALHO · FERIADO':'TRABALHO';
  $('status').style.background=free?t.soft:'#f1f3f1';$('status').style.color=free?t.color?'var(--team)':'var(--text)':'var(--text)';
  $('months').innerHTML=short.map((n,i)=>`<button class="monthbtn ${i===month?'active':''}" data-m="${i}">${n}</button>`).join('');
  $('months').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{month=+b.dataset.m;selected=1;render()}));
